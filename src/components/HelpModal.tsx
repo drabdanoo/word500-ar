@@ -32,6 +32,11 @@ export default function HelpModal({ visible, onClose }: Props) {
             ملاحظة: الحروف موحّدة — (أ إ آ) تُعامل كـ (ا)، و(ى) كـ (ي)، و(ة) كـ (ه)،
             والتشكيل يُتجاهل.
           </Text>
+          <Text style={styles.text}>
+            💡 لتتبّع استنتاجاتك: المس أي حرف من محاولاتك السابقة لتلوينه
+            (أحمر ← أصفر ← أخضر ← بلا لون)، وزر «مسح التحديد» أسفل لوحة المفاتيح
+            يمحو كل الألوان دفعة واحدة. التلوين لك وحدك ولا يؤثر على اللعبة.
+          </Text>
           <TouchableOpacity style={styles.closeButton} onPress={onClose}>
             <Text style={styles.closeText}>فهمت!</Text>
           </TouchableOpacity>

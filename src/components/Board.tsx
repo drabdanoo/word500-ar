@@ -1,18 +1,25 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { GameState, MAX_ROWS, WORD_LENGTH } from '../engine/game';
 import { Score } from '../engine/score';
 import { colors } from '../theme';
 
+/** Player's own deduction marker on a submitted tile (not game feedback). */
+export type MarkerColor = 'red' | 'yellow' | 'green';
+export type Markers = Record<string, MarkerColor>; // key: `${row}:${col}`
+
 interface Props {
   game: GameState;
+  markers: Markers;
+  onCycleMarker: (row: number, col: number) => void;
 }
 
 /**
  * 8 rows × 5 letter cells (RTL: first letter rightmost) + three count tiles
- * per submitted row: green / yellow / red.
+ * per submitted row: green / yellow / red. Submitted tiles are tappable to
+ * cycle a personal deduction marker (red → yellow → green → none).
  */
-export default function Board({ game }: Props) {
+export default function Board({ game, markers, onCycleMarker }: Props) {
   const rows: React.ReactNode[] = [];
 
   for (let r = 0; r < MAX_ROWS; r++) {
@@ -25,18 +32,28 @@ export default function Board({ game }: Props) {
 
     rows.push(
       <View key={r} style={styles.row}>
-        {letters.map((ch, c) => (
-          <View
-            key={c}
-            style={[
-              styles.cell,
-              ch !== '' && styles.cellFilled,
-              result && styles.cellSubmitted,
-            ]}
-          >
-            <Text style={styles.cellText}>{ch}</Text>
-          </View>
-        ))}
+        {letters.map((ch, c) => {
+          const marker = markers[`${r}:${c}`];
+          const style = [
+            styles.cell,
+            ch !== '' && styles.cellFilled,
+            result && styles.cellSubmitted,
+            marker != null && { backgroundColor: colors[marker] },
+          ];
+          // Only submitted tiles are markable (deduction aids on past clues).
+          if (result) {
+            return (
+              <TouchableOpacity key={c} style={style} onPress={() => onCycleMarker(r, c)}>
+                <Text style={styles.cellText}>{ch}</Text>
+              </TouchableOpacity>
+            );
+          }
+          return (
+            <View key={c} style={style}>
+              <Text style={styles.cellText}>{ch}</Text>
+            </View>
+          );
+        })}
         <ScoreTiles score={result?.score} />
       </View>,
     );

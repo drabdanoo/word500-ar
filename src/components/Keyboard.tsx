@@ -13,9 +13,10 @@ interface Props {
   onKey: (letter: string) => void;
   onEnter: () => void;
   onDelete: () => void;
+  onClearMarkers: () => void;
 }
 
-export default function Keyboard({ onKey, onEnter, onDelete }: Props) {
+export default function Keyboard({ onKey, onEnter, onDelete, onClearMarkers }: Props) {
   return (
     <View style={styles.keyboard}>
       {ROWS.map((row, i) => (
@@ -37,6 +38,11 @@ export default function Keyboard({ onKey, onEnter, onDelete }: Props) {
           )}
         </View>
       ))}
+      <View style={styles.row}>
+        <TouchableOpacity style={[styles.key, styles.clearKey]} onPress={onClearMarkers}>
+          <Text style={styles.clearText}>🧽 مسح التحديد</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -64,6 +70,17 @@ const styles = StyleSheet.create({
   wideKey: {
     minWidth: 44,
     backgroundColor: colors.cellBorder,
+  },
+  clearKey: {
+    minWidth: 140,
+    height: 36,
+    backgroundColor: colors.surface,
+    borderColor: colors.cellBorder,
+    borderWidth: 1,
+  },
+  clearText: {
+    color: colors.textDim,
+    fontSize: 14,
   },
   keyText: {
     color: colors.text,

@@ -27,7 +27,10 @@ Arabic clone of the Word500 word game. Expo / React Native + TypeScript.
 
 - Game rules: guess 5-letter word in 8 tries; feedback is three counts only
   (green/yellow/red), never per-letter — do not add per-letter coloring to
-  the keyboard, it would leak information the game intentionally hides
+  the keyboard, it would leak information the game intentionally hides.
+  Exception: player-controlled deduction markers on submitted tiles (tap to
+  cycle red → yellow → green → none, cleared via the keyboard eraser button)
+  are annotations only and must never affect scoring
 - Normalization contract (engine and build script must stay in sync):
   أإآٱ→ا, ى→ي, ة→ه, ئ→ي, ؤ→و, diacritics/tatweel stripped; word length is
   always counted AFTER normalization

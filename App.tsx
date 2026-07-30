@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Board from './src/components/Board';
+import Board, { MarkerColor, Markers } from './src/components/Board';
 import Header from './src/components/Header';
 import HelpModal from './src/components/HelpModal';
 import Keyboard from './src/components/Keyboard';
@@ -27,9 +27,29 @@ function startGame(mode: GameMode): GameState {
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => startGame('daily'));
+  const [markers, setMarkers] = useState<Markers>({});
   const [toast, setToast] = useState('');
   const [helpVisible, setHelpVisible] = useState(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Deduction markers cycle: none → red → yellow → green → none
+  const handleCycleMarker = useCallback((row: number, col: number) => {
+    setMarkers((m) => {
+      const key = `${row}:${col}`;
+      const current = m[key];
+      const next: MarkerColor | undefined =
+        current === undefined ? 'red' : current === 'red' ? 'yellow' : current === 'yellow' ? 'green' : undefined;
+      const copy = { ...m };
+      if (next === undefined) {
+        delete copy[key];
+      } else {
+        copy[key] = next;
+      }
+      return copy;
+    });
+  }, []);
+
+  const handleClearMarkers = useCallback(() => setMarkers({}), []);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -69,10 +89,12 @@ export default function App() {
   }, [showToast]);
 
   const handleToggleMode = useCallback(() => {
+    setMarkers({});
     setGame((g) => startGame(g.mode === 'daily' ? 'practice' : 'daily'));
   }, []);
 
   const handleNewGame = useCallback(() => {
+    setMarkers({});
     setGame((g) => startGame(g.mode));
   }, []);
 
@@ -90,10 +112,10 @@ export default function App() {
         </View>
       )}
       <View style={styles.boardArea}>
-        <Board game={game} />
+        <Board game={game} markers={markers} onCycleMarker={handleCycleMarker} />
         <ResultBanner game={game} onNewGame={handleNewGame} />
       </View>
-      <Keyboard onKey={handleKey} onEnter={handleEnter} onDelete={handleDelete} />
+      <Keyboard onKey={handleKey} onEnter={handleEnter} onDelete={handleDelete} onClearMarkers={handleClearMarkers} />
       <HelpModal visible={helpVisible} onClose={() => setHelpVisible(false)} />
       <StatusBar style="light" />
     </View>
