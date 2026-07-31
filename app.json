@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "word500-ar",
+    "name": "كلمة٥٠٠",
     "slug": "word500-ar",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,8 +10,10 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.khazer.kelma500",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#121213",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +22,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "425e2274-6caf-497e-ae49-0a40967b0f45"
+      }
     }
   }
 }

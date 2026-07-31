@@ -42,3 +42,10 @@ scripts/vendor/*.txt
 # generated native folders
 /ios
 /android
+.venv/
+
+# EAS signing credentials — never commit (backup offline instead)
+credentials.json
+/credentials/
+*keystore*
+upload-certificate.pem
