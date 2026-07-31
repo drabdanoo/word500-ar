@@ -49,3 +49,7 @@ credentials.json
 /credentials/
 *keystore*
 upload-certificate.pem
+
+# build artifacts
+*.aab
+*.apk
